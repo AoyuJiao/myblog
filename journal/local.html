@@ -32,7 +32,7 @@ function render(){
     if(!page){edit()}else{
       app.innerHTML=page.html;
       for(const img of app.querySelectorAll('img[data-src]'))img.src=media[decodeURIComponent(img.dataset.src)];
-      for(const a of app.querySelectorAll('a[href]')){const href=decodeURIComponent(a.getAttribute('href'));if(Object.hasOwn(media,href)){a.href=media[href];a.download=href.split('/').pop()}else if(href.startsWith('/'))a.href='#'+href;else if(href.startsWith('#'))a.href='#'+route+href;else {a.target='_blank';a.rel='noopener noreferrer'}}
+      for(const a of app.querySelectorAll('a[href]')){const href=decodeURIComponent(a.getAttribute('href'));if(href==='/quiz/'){a.href='https://8.140.52.111/quiz/';a.target='_blank';a.rel='noopener noreferrer'}else if(Object.hasOwn(media,href)){a.href=media[href];a.download=href.split('/').pop()}else if(href.startsWith('/'))a.href='#'+href;else if(href.startsWith('#'))a.href='#'+route+href;else {a.target='_blank';a.rel='noopener noreferrer'}}
       applyProfile();setupJournal();
       if(route==='/studio/'){const demo=$('.gate button');demo.disabled=false;demo.textContent='体验写作台（本地免验证演示）';demo.onclick=()=>location.hash='/edit/'}
     }

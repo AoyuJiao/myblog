@@ -15,3 +15,9 @@
 使用 Hugo 0.152.2，在根目录运行 `hugo --noBuildLock`，构建到 dist，勿混用历史 public。上线需使用新的空目录，检查域名及 hugo.toml 中的 icp、police、policeURL、policeIcon。正式静态站不加载编辑器依赖。不要把离线写作台、源码或草稿部署到公开目录。
 
 离线写作台：Node 24，先执行 `npm ci --prefix journal/editor --ignore-scripts`，然后 `node journal/offline.cjs dist ../学海云舟预览/D2-学海云舟.html`。使用未加 --minify 的 Hugo 产物。浏览器内的本地写入功能依赖 File System Access API，若内嵌浏览器不允许选择目录请使用桌面 Chrome 或 Edge。预览不向 ECS 或 GitHub 发送内容。
+
+## 客观题练习
+
+主站 HTTPS 虚拟主机包含 `deploy/quiz-path.conf`，将 `/quiz/` 映射到现有题库服务。Hugo 静态预览本身不运行题库。题库前端升级后，应复核样式、脚本、示例下载和 `/quiz/api/` 的路径适配。若主站地址变化，需同时更新代理中主机和来源校验，以及离线预览中的链接。
+
+子域名 HTTPS 服务就绪后，将 `hugo.toml` 中的 `params.quizURL` 改为 `https://quiz.learnfocus.cn/` 并重新发布。旧 `/quiz/` 可继续使用，或另行设置跳转。共用原题库服务与数据库；首次切换站点时用户需重新登录。

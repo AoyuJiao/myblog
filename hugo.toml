@@ -12,6 +12,8 @@ police = ''
 policeURL = ''
 policeIcon = ''
 loginURL = ''
+# After the quiz subdomain goes live, use https://quiz.learnfocus.cn/ instead.
+quizURL = '/quiz/'
 [markup.tableOfContents]
 startLevel = 1
 endLevel = 3

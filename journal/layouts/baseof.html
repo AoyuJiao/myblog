@@ -19,6 +19,7 @@
   <nav aria-label="主导航">
     <a href="/posts/" {{ if or .IsHome (eq .Section "posts") }}aria-current="page"{{ end }}>{{ partial "icon" "book" }}博客文章</a>
     <a href="/scripts/" {{ if $files }}aria-current="page"{{ end }}>{{ partial "icon" "folder" }}文件下载</a>
+    <a href="{{ site.Params.quizURL | default "/quiz/" }}">{{ partial "icon" "quiz" }}客观题练习</a>
   </nav>
 </header>
 <main id="main">{{ block "main" . }}{{ end }}</main>
