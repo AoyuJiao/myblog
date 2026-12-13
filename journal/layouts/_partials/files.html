@@ -1,0 +1,6 @@
+{{ range . }}{{ $ext := path.Ext .Params.download }}
+<article class="file result" data-name="{{ path.Base .Params.download }}">
+  <div class="filetitle"><span>{{ partial "icon" (cond (eq $ext ".sh") "code" "file") }}{{ $ext | upper }}</span><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3></div>
+  <p>{{ .Description }}</p>
+  <div class="actions"><a href="{{ .RelPermalink }}">使用说明与示例</a><a class="download" href="{{ .Params.download }}" download aria-label="下载 {{ path.Base .Params.download }}">{{ partial "icon" "download" }}下载</a></div>
+</article>{{ end }}

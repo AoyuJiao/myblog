@@ -1,0 +1,18 @@
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $topics := slice }}{{ range $posts }}{{ $topics = $topics | append (.Params.topic | default "未分类") }}{{ end }}
+<div class="spread">
+<section data-list class="archive">
+  <div class="heading"><h1>文章归档</h1>{{ partial "search.html" "搜索文章" }}</div>
+  <div class="filters" aria-label="按主题筛选" role="group" hidden><button aria-pressed="true" data-key="">全部</button>{{ range uniq $topics }}<button aria-pressed="false" data-key="{{ . }}">{{ . }}</button>{{ end }}</div>
+  {{ range $posts.GroupByDate "2006" }}
+  <section class="year"><h2>{{ .Key }}</h2>
+    {{ range .Pages }}{{ $topic := .Params.topic | default "未分类" }}
+    <a class="entry result" data-topic="{{ $topic }}" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01.02" }}</time><h3>{{ .Title }}</h3><small>{{ $topic }}</small></a>
+    {{ end }}
+  </section>
+  {{ end }}
+  <p class="empty" role="status" hidden>没有匹配的文章。<button>清除筛选</button></p>
+</section>
+<aside><div class="heading"><h2>文件下载</h2><a href="/scripts/">全部 {{ partial "icon" "right" }}</a></div>
+{{ partial "files.html" (first 3 (where site.RegularPages "Section" "scripts").ByLastmod.Reverse) }}
+</aside></div>

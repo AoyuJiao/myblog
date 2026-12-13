@@ -1,0 +1,10 @@
+{{ define "main" }}
+{{ if eq .Section "scripts" }}
+<section class="library" data-list>
+  <div class="heading"><h1>文件下载</h1>{{ partial "search.html" "搜索文件" }}</div>
+  {{ partial "files.html" .RegularPages.ByTitle }}
+  <p class="empty" role="status" hidden>没有匹配的文件，请换个关键词。</p>
+</section>
+{{ else if eq .Section "posts" }}{{ partial "archive.html" . }}
+{{ else }}<h1>{{ .Title }}</h1>{{ range .Pages }}<p><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ else }}<a href="/posts/">查看全部文章 →</a>{{ end }}{{ end }}
+{{ end }}

@@ -1,6 +1,7 @@
 +++
 date = '2025-07-12T00:14:52+08:00'
 draft = false
+topic = '分子对接'
 title = '为什么Schrödinger Maestro与AutoDock Vina计算出的“结合能”差异很大?'
 +++
 

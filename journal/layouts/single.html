@@ -1,0 +1,8 @@
+{{ define "main" }}<article class="paper">
+<a class="back" href="/{{ .Section }}/">← {{ if eq .Section "posts" }}博客文章{{ else }}文件下载{{ end }}</a>
+<h1>{{ .Title }}</h1>
+<div class="meta">{{ if .Params.download }}<a class="btn" download href="{{ .Params.download }}">{{ partial "icon" "download" }} 下载 {{ path.Base .Params.download }}</a>{{ else }}{{ site.Params.author }}　 /　{{ .Date.Format "2006.01.02" }}　 /　{{ .Params.topic | default "未分类" }}{{ end }}</div>
+{{ if in .TableOfContents "<li>" }}<details><summary>文章目录</summary>{{ .TableOfContents }}</details>{{ end }}
+<div class="prose">{{ .Content }}</div>
+<nav class="adjacent" aria-label="相邻文章">{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</nav>
+<a class="back" href="/{{ .Section }}/">← 返回列表</a></article>{{ end }}

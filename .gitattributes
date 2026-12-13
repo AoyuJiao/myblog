@@ -1,0 +1,4 @@
+static/files/*.sh text eol=lf
+static/files/*.inp text eol=lf
+static/files/*.xyz text eol=lf
+static/files/*.chg text eol=lf

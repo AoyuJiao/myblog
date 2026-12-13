@@ -1,6 +1,7 @@
 +++
 date = '2025-09-29T00:19:22+08:00'
 draft = false
+topic = '分子结构'
 title = 'ChemBL数据库中mol文件的获取与使用方法'
 +++
 
