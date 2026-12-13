@@ -3,7 +3,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}{{ if .IsHome }} | 分子模拟与 Linux{{ end }}</title>
-<meta name="description" content="{{ or .Description (.Summary | plainify | truncate 108) site.Data.profile.bio }}">
+<meta name="description" content="{{ or .Description (.Summary | plainify | truncate 108) (partial "profile.html" .).bio }}">
 {{ if $studio }}<meta name="robots" content="noindex,nofollow">{{ end }}
 <link rel="canonical" href="{{ .Permalink }}"><link rel="icon" href="/sail.svg">
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/index.xml">
@@ -14,8 +14,8 @@
 <div class="shell">
 <header>
   <a href="/" class="brand"><img src="/sail.svg" alt="" width="36" height="36">{{ site.Title }}</a>
-  <div class="bio"><b>{{ site.Data.profile.author }}</b><p>{{ site.Data.profile.bio }}</p>
-  <div class="social"><a href="{{ site.Data.profile.github }}">GitHub {{ partial "icon" "external" }}</a><a href="{{ site.Data.profile.orcid }}">ORCID {{ partial "icon" "external" }}</a></div></div>
+  <div class="bio"><b>{{ (partial "profile.html" .).author }}</b><p>{{ (partial "profile.html" .).bio }}</p>
+  <div class="social"><a href="{{ (partial "profile.html" .).github }}">GitHub {{ partial "icon" "external" }}</a><a href="{{ (partial "profile.html" .).orcid }}">ORCID {{ partial "icon" "external" }}</a></div></div>
   <nav aria-label="主导航">
     <a href="/posts/" {{ if or .IsHome (eq .Section "posts") }}aria-current="page"{{ end }}>{{ partial "icon" "book" }}博客文章</a>
     <a href="/scripts/" {{ if $files }}aria-current="page"{{ end }}>{{ partial "icon" "folder" }}文件下载</a>
@@ -23,7 +23,7 @@
   </nav>
 </header>
 <main id="main">{{ block "main" . }}{{ end }}</main>
-<footer><span>© {{ now.Year }} <span data-author>{{ site.Data.profile.author }}</span> · {{ site.Title }}</span>
+<footer><span>© {{ now.Year }} <span data-author>{{ (partial "profile.html" .).author }}</span> · {{ site.Title }}</span>
 <a href="{{ site.Params.loginURL | default "/studio/" }}" class="login" {{ if $studio }}aria-current="page"{{ end }}>{{ partial "icon" "lock" }}登录</a>
 <a href="https://beian.miit.gov.cn/">{{ site.Params.icp | default "ICP备案号（待填）" }}</a>
 <a href="{{ site.Params.policeURL | default "https://beian.mps.gov.cn/" }}">{{ with site.Params.policeIcon }}<img src="{{ . }}" width="16" height="16" alt="">{{ end }}{{ site.Params.police | default "公安联网备案号（待填）" }}</a>
