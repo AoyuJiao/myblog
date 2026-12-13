@@ -1,0 +1,3 @@
+{{- $topic := "分子对接" -}}
+{{- if in .Title "GROMACS" }}{{ $topic = "分子动力学" }}{{ else if in .Title "电荷" }}{{ $topic = "量子化学" }}{{ else if or (in .Title "ChemBL") (in .Title "键合") }}{{ $topic = "分子结构" }}{{ end -}}
+{{- return $topic -}}

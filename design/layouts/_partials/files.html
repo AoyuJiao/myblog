@@ -1,0 +1,1 @@
+{{ range (where site.RegularPages "Section" "scripts").ByTitle }}<article class="file result"><strong>{{ path.Ext .Params.download | upper }}</strong><div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p><a class="details" href="{{ .RelPermalink }}">使用说明与示例 →</a></div><a class="btn" href="{{ .Params.download }}" download>↓ 下载</a></article>{{ end }}

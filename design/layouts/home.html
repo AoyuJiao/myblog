@@ -1,0 +1,13 @@
+{{ define "main" }}{{ $v := site.Params.style }}{{ $dl := eq .Section "scripts" }}{{ $side := and (eq $v "c") (not $dl) }}
+{{ if and (not $dl) (ne $v "b") }}<section class="intro"><div><div class="kicker">{{ if eq $v "a" }}<i></i> AoyuJiao 的研究笔记{{ else }}LEARNFOCUS　 /　 AoyuJiao{{ end }}</div>
+<h1>{{ if eq $v "a" }}分子模拟与 Linux{{ else }}计算化学工作台{{ end }}</h1>
+<p>一名医学生，记录蛋白质与小分子配体模拟的学习和实践。</p>
+<div class="social"><a href="https://github.com/AoyuJiao">GitHub ↗</a><a href="https://orcid.org/0009-0000-0606-2737">ORCID ↗</a><a href="/index.xml">RSS ↗</a></div></div></section>{{ end }}
+<div {{ if $side }}class="split"{{ end }}><section><div class="sectionbar"><h1>{{ if $dl }}文件下载{{ else if eq $v "b" }}文章归档{{ else if eq $v "c" }}博客文章{{ else }}最新文章{{ end }}</h1>
+<label class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="搜索" placeholder="{{ if $dl }}搜索文件{{ else }}搜索文章{{ end }}"></label></div>
+{{ if $dl }}{{ partial "files.html" . }}{{ else }}
+{{ if ne $v "a" }}<div class="filters">{{ range slice "全部" "分子动力学" "分子对接" "分子结构" "量子化学" }}<button {{ if eq . "全部" }}class="active"{{ end }}>{{ . }}</button>{{ end }}</div>{{ end }}
+{{ $pages := where site.RegularPages "Section" "posts" }}{{ range $pages.GroupByDate "2006" }}<div class="year">{{ if eq $v "b" }}<h2>{{ .Key }}</h2>{{ end }}
+{{ range .Pages }}{{ $topic := partial "topic.html" . }}<a class="entry result" data-topic="{{ $topic }}" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ if eq $v "b" }}{{ .Date.Format "01.02" }}{{ else }}{{ .Date.Format "2006.01.02" }}{{ end }}</time><div><h2>{{ .Title }}</h2>{{ if eq $v "a" }}<p>{{ .Plain | truncate 88 }}</p>{{ end }}</div><small>{{ $topic }}</small><span class="arrow">↗</span></a>{{ end }}</div>{{ end }}{{ end }}<p hidden id="empty">没有匹配的结果，换个关键词试试。</p></section>
+{{ if $side }}<aside><div class="sectionbar"><h2><a href="/scripts/">文件下载 ↗</a></h2></div>{{ partial "files.html" . }}</aside>{{ end }}</div>
+{{ end }}

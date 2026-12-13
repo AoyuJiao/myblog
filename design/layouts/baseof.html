@@ -1,0 +1,8 @@
+{{ $v := site.Params.style }}{{ $home := .IsHome }}{{ $dl := eq .Section "scripts" }}
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ if not $home }}{{ .Title }} · {{ end }}学海云舟</title><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="{{ $v }} {{ if .IsPage }}reading{{ end }}"><div class="shell"><header>
+<a href="/" class="brand"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true" fill="currentColor"><path d="M21 2 20 27 4 27Z"/><path opacity=".63" d="M24 10 35 27H23Z"/><path d="M2 29Q19 32 39 28L32 36H10Z"/></svg>学海云舟</a>
+{{ if eq $v "b" }}<div class="bio"><b>AoyuJiao</b><p>医学生。记录分子模拟、药物设计与 Linux 实践。</p><a href="https://github.com/AoyuJiao">GitHub ↗</a>　<a href="https://orcid.org/0009-0000-0606-2737">ORCID ↗</a></div>{{ end }}
+<nav><a href="/posts/" {{ if not $dl }}aria-current="page"{{ end }}>博客文章</a><a href="/scripts/" {{ if $dl }}aria-current="page"{{ end }}>文件下载</a><a href="/studio.html" class="login"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>登录</a></nav></header>
+<main>{{ block "main" . }}{{ end }}</main>
+<footer><span>© 2026 AoyuJiao · 学海云舟</span><a href="https://beian.miit.gov.cn/">{{ site.Params.icp | default "ICP备案号（待填）" }}</a><a href="{{ site.Params.policeURL | default "https://beian.mps.gov.cn/" }}">{{ site.Params.police | default "公安联网备案号（待填）" }}</a></footer></div></body></html>

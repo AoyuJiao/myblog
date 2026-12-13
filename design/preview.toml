@@ -1,0 +1,23 @@
+baseURL = 'https://learnfocus.cn/'
+languageCode = 'zh-cn'
+title = '学海云舟'
+layoutDir = 'design/layouts'
+disableKinds = ['taxonomy','term','sitemap','robotsTXT','404']
+[outputs]
+home = ['HTML','RSS']
+section = ['HTML','RSS']
+[params]
+style = 'a'
+icp = ''
+police = ''
+policeURL = ''
+[markup.tableOfContents]
+startLevel = 1
+endLevel = 3
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['$$','$$']]
+inline = [['$','$']]
+[markup.highlight]
+style = 'friendly'
