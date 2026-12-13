@@ -2,7 +2,7 @@
 
 ## 写作与资料
 
-用桌面版 Chrome 或 Edge 打开 `D2-学海云舟.html`。桌面左下角、手机页脚点「登录 → 体验写作台」。这是本地编辑功能，不是真实身份认证，不能远程发布。正式站的 /studio/ 仅为禁用的登录占位。
+用桌面版 Chrome 或 Edge 打开 `D2-学海云舟.html`。桌面左下角、手机页脚点「登录 → 体验写作台」。这是本地编辑功能，不是真实身份认证，不能远程发布。正式站的 /studio/ 由独立的作者验证服务接管，静态占位仅在该服务未部署时显示。部署时运行 node deploy/author/build.cjs <未压缩的 Hugo 产物> <私有输出目录/pages>，将生成的 pages 和 nginx.conf 保持在公开目录外。作者使用 30 秒六位动态码登录，2 小时后会话失效。保存草稿仅写入浏览器或本地项目。「上传并发布」将当前条目与引用附件或资料提交到 AoyuJiao/myblog main。使用仅授权此仓库 Contents 读写的细粒度令牌，仅发送给 GitHub。「同步构建」通知 ECS 检查 main。learnfocus-publish.path 监听作者请求，learnfocus-sync.timer 每 15 分钟检查。部署工具更新需单独安装。
 
 - 切换「博客文章」或「文件下载」，在下拉框选择已有内容，或按「新建」。主题可以从下拉框选取，也可点击「＋ 新主题」。下载条目支持简介、主文件路径、上传主文件和 Markdown 说明。
 - 桌面左右分栏，窄屏点击 Markdown / 实时预览切换。选中文字再按工具栏按钮，或使用 Ctrl+B 加粗、Ctrl+I 斜体、Ctrl+K 链接、Ctrl+S 保存等。「快捷键」列出全部组合。预览使用 Marked、DOMPurify、KaTeX，最终以 Hugo 构建为准。

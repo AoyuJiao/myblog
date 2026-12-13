@@ -1,0 +1,14 @@
+[Unit]
+Description=LearnFocus author authentication
+[Service]
+User=lf-author
+StateDirectory=lf-author
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 -I -B /opt/lf-author/author.py
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateNetwork=true
+ProtectSystem=strict
+ProtectHome=true
+MemoryMax=48M
+UMask=0077

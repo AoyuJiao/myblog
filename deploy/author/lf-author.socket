@@ -1,0 +1,8 @@
+[Unit]
+Description=LearnFocus author authentication
+[Socket]
+ListenStream=/run/lf-author.sock
+SocketUser=www-data
+SocketMode=0600
+[Install]
+WantedBy=sockets.target

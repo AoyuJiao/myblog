@@ -1,0 +1,7 @@
+[Unit]
+Description=Run the fixed main sync when an authenticated author requests it
+[Path]
+PathChanged=/var/lib/lf-author/build-request
+Unit=learnfocus-sync@update.service
+[Install]
+WantedBy=multi-user.target
