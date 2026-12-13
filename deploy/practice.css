@@ -1,0 +1,50 @@
+/* Journal shell stays identical to the archive. Scope quiz controls to the workspace. */
+body{--dim:var(--sub);--quiet:var(--sub);--pine:var(--blue);--warn:#ac341c;--mono:Consolas,monospace}
+.icon-library{position:absolute;overflow:hidden}
+.practice,dialog{font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.practice .heading{flex-wrap:wrap;gap:5px 16px;margin-bottom:22px}
+.practice .brand{display:block;padding:0;font:inherit;letter-spacing:inherit;line-height:1.5}
+#cloud,#profile{font-size:13px;color:var(--sub)}
+#profile{color:var(--blue);white-space:nowrap;text-overflow:ellipsis;border-radius:5px;background:var(--tone);padding:4px 9px}
+#nav{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 26px;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.nav-item{display:flex;align-items:center;gap:6px;padding:5px 10px;font-size:13px;border-radius:5px;color:var(--sub)}
+.nav-item svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav-item[aria-current],.nav-item:hover{background:var(--tone);color:var(--blue)}
+#main:focus{outline:0}
+.practice header,dialog header{position:static;display:block;padding:0;margin:0;border:0}
+.practice header.flow,dialog header.flow{display:flex}
+.panel{background:white;border:1px solid var(--line);border-radius:10px}
+.pad{padding:clamp(16px,2.1vw,28px)}
+.stack,.stack>*{min-width:0}
+.page-head h1,.hero h1{font-size:21px;margin:0 0 6px;line-height:1.5;letter-spacing:.3px}
+.practice h2,dialog h2{font-size:18px}
+.page-head .quiet-label,.auth>.quiet-label,.hero .eyebrow,.cloud-art,.tile>.quiet-label{display:none}
+.auth{max-width:480px;margin:28px 0 0}
+.auth form{gap:17px}
+.auth .page-head p,.auth .minor,#auth-actions{font-size:13px;color:var(--sub)}
+.auth summary{color:var(--sub);font-size:13px;cursor:pointer}
+.auth .btn.ghost{padding:0}
+.auth .btn.primary{min-height:42px}
+#auth-actions{gap:5px}
+.field-label{display:grid;gap:6px;font-weight:600;min-width:0}
+.field{display:block;width:100%;min-width:0;border:1px solid #cfd9e6;background:white;border-radius:7px;min-height:41px;padding:7px 11px;font-weight:400}
+textarea.field{min-height:86px;resize:vertical}
+.field:focus{outline:2px solid #dae6ff;border-color:var(--blue);outline-offset:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px;border:1px solid #d7e0ed;color:#394963;background:white;line-height:1.6;border-radius:6px}
+.btn:hover:not(:disabled){color:var(--blue);background:var(--tone);filter:none}
+.btn.primary,.hero .btn.primary{background:var(--blue);border-color:var(--blue);color:white}
+.btn.primary:hover:not(:disabled),.hero .btn.primary:hover:not(:disabled){background:#193f98;border-color:#193f98;color:white}
+.btn.soft{background:var(--tone);color:var(--blue);border-color:transparent}
+.btn.ghost{background:transparent;color:var(--blue);border-color:transparent}
+.btn.danger{color:var(--warn);background:#fff6f3;border-color:#f6d8cc}
+.small{font-size:13px;padding:5px 10px}
+.hero{padding:20px 0 25px}.hero p{color:var(--sub)}.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.lozenge{display:inline-flex;padding:2px 7px;border-radius:4px;font-size:12px;background:var(--tone);color:var(--blue)}
+.lozenge.gray,.format-sample{background:#f4f6fa;color:var(--sub)}.lozenge.gold{background:#fff3d5;color:#805000}
+.choice:not(.ok,.wrong){background:white}.choice:not(.ok,.wrong):has(:checked){border-color:var(--blue);background:var(--tone)}
+.choice,.callout{border-radius:7px}.choice input{margin-top:5px}.choice span{min-width:0}.practice .q-text{font-size:20px}
+progress{width:100%;height:8px;accent-color:var(--blue)}input{accent-color:var(--blue)}
+.toast{position:fixed;bottom:24px;left:50%;z-index:9;max-width:90vw;pointer-events:none;transform:translateX(-50%);background:#1b2535;padding:10px 18px;color:white;border-radius:7px;opacity:0}
+dialog{width:min(690px,94%);max-height:90dvh;border:1px solid var(--line);border-radius:10px;padding:0;color:var(--ink)}dialog::backdrop{background:#1b25354a}
+@media(max-width:790px){.practice .heading{margin-bottom:14px}.practice .brand{font-size:23px}.auth{margin-top:16px}#nav{gap:4px}.nav-item{padding:5px 8px}.nav-item svg{display:none}.field{font-size:16px}.practice .heading .flow{gap:5px}#profile{max-width:34vw}#cloud{font-size:12px}}
+@media(max-width:480px){.auth{padding:16px}.practice .heading:has(#profile:not([hidden])) #cloud{display:none}.page-head h1{font-size:19px}.two-up{grid-template-columns:1fr}.stack{gap:12px}.toast{width:max-content}}

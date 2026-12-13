@@ -18,6 +18,8 @@
 
 ## 客观题练习
 
-主站 HTTPS 虚拟主机包含 `deploy/quiz-path.conf`，将 `/quiz/` 映射到现有题库服务。Hugo 静态预览本身不运行题库。题库前端升级后，应复核样式、脚本、示例下载和 `/quiz/api/` 的路径适配。若主站地址变化，需同时更新代理中主机和来源校验，以及离线预览中的链接。
+`deploy/quiz-path.conf` 仅将 `/quiz/api/` 转到原题库服务。`/quiz/` 从独立目录 `/var/www/learnfocus-quiz/current/quiz/` 提供静态文件；仅带内容摘要的 CSS 和 JS 长期缓存，HTML 每次重新验证，接口不得缓存。独立子域名的原始服务不受影响。
+
+题库前端或主站导航、资料、页脚更新时，在 `myblog` 中使用生产配置运行 `hugo --minify --destination <空站点目录>`，再运行 `node deploy/build-quiz.mjs <站点目录> ../objective-quiz/public <新输出目录>`。仅将输出中的 `quiz/` 发布到新的版本目录，在验证后切换 `current`，保留旧版本和上一版的带摘要资源以便回退。不要将题库源码、数据库或离线编辑器放入公开目录。若主站地址变化，需同步更新主机和来源校验，以及离线预览链接。
 
 子域名 HTTPS 服务就绪后，将 `hugo.toml` 中的 `params.quizURL` 改为 `https://quiz.learnfocus.cn/` 并重新发布。旧 `/quiz/` 可继续使用，或另行设置跳转。共用原题库服务与数据库；首次切换站点时用户需重新登录。
