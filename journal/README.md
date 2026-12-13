@@ -1,7 +1,17 @@
-# 学海云舟 · D 版
+# 学海云舟 · D2
 
-在仓库根目录用 Hugo 0.152.2 执行 `hugo --noBuildLock`，输出为 dist，原有 public 是历史文件，切勿混用。正式构建用全新的空目录，部署前确认 baseURL、备案号及公安平台专属链接与图标。使用 `hugo server` 查看标准站点。本地离线演示另用 Node 24 执行 `node journal/offline.cjs dist ../学海云舟预览/D-学海云舟.html`，不要将离线演示、源码或草稿部署为静态资源。
+## 写作与资料
 
-首页按年分组，文章 topic 字段生成筛选条件。首页最多列出 3 个资源，文件信息取自 content/scripts，文件位于 static/files。新增文章可用 `hugo new content posts/name.md`。公式构建为 MathML。页面不依赖外部字体和前端框架。原主题保留但未启用。
+用桌面版 Chrome 或 Edge 打开 `D2-学海云舟.html`。桌面左下角、手机页脚点「登录 → 体验写作台」。这是本地编辑功能，不是真实身份认证，不能远程发布。正式站的 /studio/ 仅为禁用的登录占位。
 
-仅离线预览提供写作演示，草稿存于本地浏览器。导出为 draft=true，更新旧文章请检查原元数据。站点默认 /studio/ 仅为禁用的登录占位；真实认证、授权和发布服务尚未连接。loginURL 只配置入口，不提供认证能力。备案参数在 hugo.toml 的 params 中：icp、police、policeURL、policeIcon。未填写时显示提示，并不表示已备案。
+- 切换「博客文章」或「文件下载」，在下拉框选择已有内容，或按「新建」。主题可以从下拉框选取，也可点击「＋ 新主题」。下载条目支持简介、主文件路径、上传主文件和 Markdown 说明。
+- 桌面左右分栏，窄屏点击 Markdown / 实时预览切换。选中文字再按工具栏按钮，或使用 Ctrl+B 加粗、Ctrl+I 斜体、Ctrl+K 链接、Ctrl+S 保存等。「快捷键」列出全部组合。预览使用 Marked、DOMPurify、KaTeX，最终以 Hugo 构建为准。
+- 选择、拖放或粘贴附件到正文会插入引用；单文件上限 50 MB。图片仅预览本地资源。不连接项目时，草稿、主题、资料和附件保存在当前浏览器，清理浏览器数据、换浏览器或移动预览文件后可能无法恢复。导出的 Markdown 不含附件，可点击编辑区下方的附件名另存。旧 D 版浏览器草稿不会自动迁移。
+- 要落盘，请在写作台选择「连接项目文件夹」，选择包含 hugo.toml 的 myblog 根目录并授权。图片立即写入 static/images，其他附件与下载主文件写入 static/files。**static 内文件不受 draft 保护，即使文章没有发布也会被打包**。不要上传机密文件。保存草稿时同步此前暂存的附件，并写入 content/posts 或 content/scripts 的独立 draft-*.md 文件。同一草稿后续保存更新对应副本，原文不会被替换。退出写作台后需重新选择目录。
+- 「作者资料」可修改署名、简介、GitHub 和 ORCID。保存后在本地预览中生效，已连接项目时经确认更新 data/profile.json。需要重新生成站点才影响静态构建。仅修改正文不会自动更新预览内已打包的公开文章。
+
+## 构建
+
+使用 Hugo 0.152.2，在根目录运行 `hugo --noBuildLock`，构建到 dist，勿混用历史 public。上线需使用新的空目录，检查域名及 hugo.toml 中的 icp、police、policeURL、policeIcon。正式静态站不加载编辑器依赖。不要把离线写作台、源码或草稿部署到公开目录。
+
+离线写作台：Node 24，先执行 `npm ci --prefix journal/editor --ignore-scripts`，然后 `node journal/offline.cjs dist ../学海云舟预览/D2-学海云舟.html`。使用未加 --minify 的 Hugo 产物。浏览器内的本地写入功能依赖 File System Access API，若内嵌浏览器不允许选择目录请使用桌面 Chrome 或 Edge。预览不向 ECS 或 GitHub 发送内容。

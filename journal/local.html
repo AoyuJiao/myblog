@@ -1,43 +1,44 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>学海云舟</title><style>__CSS__
-.editor{width:min(880px,91%);margin:40px auto}.editor p{color:var(--sub);margin:8px 0 22px}.editor h1{margin-top:20px}.editor :is(select,input,textarea){width:100%;display:block;margin:6px 0 15px;border:1px solid var(--line);border-radius:7px;background:white;padding:10px}.editor textarea{min-height:340px;resize:vertical;font:15px/1.85 Consolas,'Microsoft YaHei',monospace}.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.tools button:not(.btn){border:1px solid var(--line);padding:7px 13px;border-radius:6px}output{color:var(--blue)}
-</style></head><body><div id="app"></div>
-<template id="editor"><section class="editor"><a class="back" href="#/">← 退出演示</a><h1>写作台</h1><p>本地演示，不会修改或发布原文。每篇旧文和新文章各有一个草稿位，重要内容请导出备份。</p>
-<label>文章<select id="choose"><option value="new">＋ 撰写新文章</option></select></label><label>标题<input id="title"></label><label>主题<input id="topic" list="topics"></label><datalist id="topics"></datalist><label>正文 · Markdown<textarea id="body" placeholder="从这里开始写作…"></textarea></label><div class="tools"><button id="save" class="btn">保存本地草稿</button><button id="export">导出 Markdown</button><button disabled>发布（未接入）</button><output></output></div></section></template>
-<script>
-const {pages,media,posts}=__BUNDLE__;
+__STYLES__</style></head><body><div id="app"></div>
+<template id="editor"><section class="studio">
+<div class="deskhead"><div class="deskname"><a href="#/" title="回到博客">← 学海云舟</a><b>写作台</b></div>
+<div class="modes"><button data-mode="posts">博客文章</button><button data-mode="scripts">文件下载</button><button data-mode="profile">作者资料</button></div>
+<button id="connect" class="outline">连接项目文件夹</button></div>
+<div class="storage"><span id="storage">仅本机浏览器保存 · 连接 myblog 后，附件将直接写入项目。</span><output role="status"></output></div>
+<section id="compose">
+<div class="selectline"><select id="choose" aria-label="选择内容"></select><button id="create">＋ 新建</button><button id="save" class="btn">保存草稿</button><button id="export" class="outline">导出 Markdown</button></div>
+<div class="metadata"><input id="title" aria-label="标题" placeholder="输入标题" maxlength="180"><div id="subject"><select id="topic" aria-label="主题"></select><button id="addtopic" class="outline">＋ 新主题</button></div></div>
+<div id="resource" hidden><input id="description" aria-label="资源简介" placeholder="资源简介，显示在下载列表"><input id="download" aria-label="主文件路径" placeholder="/files/文件名"><button id="primary" class="outline">上传主文件</button></div>
+<div class="toolbar"><div id="format" role="group" aria-label="Markdown 格式"></div><button id="attach">上传附件</button><button id="help" title="快捷键一览">快捷键</button><input type="file" multiple id="upload" hidden></div>
+<div class="panes" data-view="both"><div class="panelbar"><button id="showedit">Markdown</button><span id="count"></span><button id="showpreview">实时预览</button></div>
+<textarea id="body" aria-label="Markdown 正文" placeholder="开始写作，或拖入图片和附件…" spellcheck="false"></textarea>
+<div class="rendered"><h1 id="pvtitle"></h1><div id="pvmeta"></div><div class="prose" id="pv"></div></div></div>
+<div id="attachments"></div><small id="hint">拖放文件或粘贴截图，自动插入引用。预览仅加载本地图片。草稿不会自动发布。</small></section>
+<section id="identity" hidden><form id="profile"><h1>作者资料</h1><p>保存后更新本地预览的侧栏、文章署名与页脚。</p><label>作者名<input name="author" maxlength="36" required></label><label>个人简介<textarea name="bio" rows="4" maxlength="220"></textarea></label><label>GitHub 主页<input name="github" type="url" required pattern="https://.+"></label><label>ORCID 主页<input name="orcid" type="url" required pattern="https://.+"></label><div><button class="btn">保存资料</button><button type="button" class="outline" id="exportProfile">导出资料</button></div></form><section><h2>侧栏预览</h2><div class="bio"><b></b><p></p><div class="social"><a>GitHub ↗</a><a>ORCID ↗</a></div></div></section></section>
+<dialog id="keys"><form method="dialog"><button class="dismiss">关闭</button><h2>编辑器快捷键</h2><section></section><small>Mac 可使用 ⌘ 替代 Ctrl。部分组合键可能被浏览器占用。</small></form></dialog>
+<dialog id="newtopic"><form><h2>新建主题</h2><input placeholder="主题名称" maxlength="32" required aria-label="主题名称"><div><button type="button" class="cancel">取消</button><button class="btn">创建并选择</button></div></form></dialog>
+</section></template>
+<template id="licenses">__NOTICES__</template>
+<script>__LIBS__</script><script>
+const {pages,media,posts,downloads,profile}=__BUNDLE__;
 const $=s=>document.querySelector(s),app=$('#app');let route='',dirty=false,last='';
 __JS__
-function edit(){
-  app.innerHTML=$('#editor').innerHTML;
-  const pick=$('#choose'),feedback=$('output'),keys=['title','body','topic'];let key='new';
-  const store=()=>`learnfocus-d:${key}`;
-  for(const [id,p] of Object.entries(posts))pick.add(new Option(p.title,id));
-  for(const topic of new Set(Object.values(posts).map(p=>p.topic)))$('#topics').append(new Option(topic,topic));
-  function load(){key=pick.value;let saved;try{saved=JSON.parse(localStorage.getItem(store()))}catch{}
-    const p=saved||posts[key]||{};for(const k of keys)$('#'+k).value=p[k]||'';
-    dirty=false;feedback.textContent=saved?'已恢复草稿':'';
-  }
-  pick.onchange=()=>{if(dirty&&!confirm('放弃未保存的更改并切换文章？')){pick.value=key;return}load()};load();
-  keys.forEach(k=>$('#'+k).oninput=()=>{dirty=true;feedback.textContent='未保存'});
-  $('#save').onclick=()=>{try{localStorage.setItem(store(),JSON.stringify(Object.fromEntries(keys.map(k=>[k,$('#'+k).value]))));dirty=false;feedback.textContent='草稿已保存'}catch{feedback.textContent='保存失败，请导出备份'}};
-  $('#export').onclick=()=>{const title=$('#title').value.trim()||'未命名';const md=`+++\ntitle = ${JSON.stringify(title)}\ntopic = ${JSON.stringify($('#topic').value.trim()||'未分类')}\ndate = ${posts[key]?.date||new Date().toISOString()}\ndraft = true\n+++\n\n${$('#body').value}`;
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown;charset=utf-8'}));a.download=title.replace(/[\\/:*?"<>|]/g,'_')+'.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
-}
+__EDITOR__
 function render(){
-  if(dirty&&!confirm('放弃未保存的更改并离开？')){history.replaceState(null,'',last);return}
+  if(busy){history.replaceState(null,'',last);return}if(dirty&&!confirm('放弃未保存的更改并离开？')){history.replaceState(null,'',last);return}
   last=location.href;dirty=false;let target;try{target=decodeURIComponent(location.hash.slice(1))}catch{target='/'}
   let [next,anchor]=target.split('#');if(!Object.hasOwn(pages,next)&&next!=='/edit/')next='/';
-  if(route!==next){route=next;const page=pages[route];document.body.className=page?.cls||'';document.title=page?.title||'本地写作台';
+  if(route!==next){if(route==="/edit/")disposeStudio();route=next;const page=pages[route];document.body.className=page?.cls||'';document.title=page?.title||'本地写作台';
     if(!page){edit()}else{
       app.innerHTML=page.html;
       for(const img of app.querySelectorAll('img[data-src]'))img.src=media[decodeURIComponent(img.dataset.src)];
       for(const a of app.querySelectorAll('a[href]')){const href=decodeURIComponent(a.getAttribute('href'));if(Object.hasOwn(media,href)){a.href=media[href];a.download=href.split('/').pop()}else if(href.startsWith('/'))a.href='#'+href;else if(href.startsWith('#'))a.href='#'+route+href;else {a.target='_blank';a.rel='noopener noreferrer'}}
-      setupJournal();
+      applyProfile();setupJournal();
       if(route==='/studio/'){const demo=$('.gate button');demo.disabled=false;demo.textContent='体验写作台（本地免验证演示）';demo.onclick=()=>location.hash='/edit/'}
     }
   }
   if(anchor){const el=document.getElementById(anchor);if(el){const container=el.closest('details');if(container)container.open=true;el.scrollIntoView();return}}
   window.scrollTo(0,0);
 }
-window.onhashchange=render;window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});render();
+window.onhashchange=render;window.addEventListener('beforeunload',e=>{if(dirty||busy){e.preventDefault();e.returnValue=''}});render();
 </script></body></html>

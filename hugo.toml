@@ -7,10 +7,6 @@ layoutDir = 'journal/layouts'
 publishDir = 'dist'
 enableRobotsTXT = true
 [params]
-author = 'AoyuJiao'
-bio = '医学生。记录分子模拟、药物设计与 Linux 实践。'
-github = 'https://github.com/AoyuJiao'
-orcid = 'https://orcid.org/0009-0000-0606-2737'
 icp = ''
 police = ''
 policeURL = ''
