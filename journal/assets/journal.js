@@ -1,4 +1,23 @@
 function setupJournal(){
+  const toggle=document.querySelector('.site-sidebar .sidebar-toggle');
+  const sidebar=document.getElementById('site-sidebar-content');
+  if(toggle && sidebar){
+    const shell=toggle.closest('.shell');
+    const key='journal.sidebar.collapsed';
+    function setCollapsed(collapsed){
+      sidebar.hidden=collapsed;
+      shell.toggleAttribute('data-sidebar-collapsed',collapsed);
+      toggle.setAttribute('aria-expanded',String(!collapsed));
+      toggle.title=collapsed?'展开侧栏':'折叠侧栏';
+      toggle.setAttribute('aria-label',toggle.title);
+    }
+    try{setCollapsed(localStorage.getItem(key)==='true')}catch{}
+    toggle.hidden=false;
+    toggle.addEventListener('click',()=>{
+      setCollapsed(!sidebar.hidden);
+      try{localStorage.setItem(key,String(sidebar.hidden))}catch{}
+    });
+  }
   for (const list of document.querySelectorAll('[data-list]')) {
     const input = list.querySelector('input');
     const buttons = list.querySelectorAll('.filters button');

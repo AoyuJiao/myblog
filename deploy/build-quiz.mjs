@@ -19,15 +19,17 @@ const required=(s,re)=>{const m=s.match(re);if(!m)throw Error('Markup changed: '
 const style=required(template,/href=["']?\/(journal\.min\.[a-f0-9]+\.css)/);
 const css=asset('practice','css',[read(join(blog,style),'utf8'),src('quiz.css').replace('.shell:has(#side[hidden]){display:block}',''),read(new URL('./practice.css',import.meta.url),'utf8')].join('\n'));
 const js=asset('app','js',src('app.mjs'));
+const journalScript=required(template,/src=["']?\/(journal\.min\.[a-f0-9]+\.js)/);
+const journalJs=asset('journal','js',read(join(blog,journalScript),'utf8'));
 const icons=required(src('index.html'),/(<svg [^>]*class="icon-library"[\s\S]*?<\/svg>)/);
-const top=required(template,/(<div class="?shell"?><header>[\s\S]*?<\/header>)/).replace(/ aria-current="?page"?/g,'').replace(/<a href="?\/quiz\/"?>/,'<a href="/quiz/" aria-current="page">');
+const top=required(template,/(<div class="?shell"?><header\b[^>]*>[\s\S]*?<\/header>)/).replace(/ aria-current="?page"?/g,'').replace(/<a href="?\/quiz\/"?>/,'<a href="/quiz/" aria-current="page">');
 if(!top.includes('aria-current="page"'))throw Error('Build with quizURL=/quiz/');
 const footer=required(template,/(<footer>[\s\S]*?<\/footer>)/);
 write(join(dest,'sample.json'),src('sample.json'));
 write(join(dest,'index.html'),`<!doctype html><html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>客观题练习 · 学海云舟</title><link rel="icon" href="/sail.svg">
-<link rel="stylesheet" href="${css}"><script type="module" src="${js}"></script></head>
+<link rel="stylesheet" href="${css}"><script defer src="${journalJs}"></script><script type="module" src="${js}"></script></head>
 <body><a class="skip" href="#main">跳到正文</a>${icons}${top}
 <main id="shell" class="practice">
 <div class="heading"><h1><button class="brand" data-act="home">客观题练习</button></h1>

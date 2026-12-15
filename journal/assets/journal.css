@@ -21,3 +21,11 @@ footer .login{font-size:14px;gap:8px;padding:8px 12px;border-radius:7px}footer .
 @media(min-width:791px) and (min-height:610px){footer .login{position:fixed;bottom:28px;left:max(4%,calc((100% - 1260px)/2));background:white}footer .login:hover{background:var(--tone)}.bio p{max-height:22vh;overflow:auto}}
 @media(min-width:791px) and (max-width:1140px) and (min-height:610px){footer .login{left:max(4%,calc((100% - 990px)/2))}}
 @media(max-width:790px){footer .login{order:3;margin-left:auto}.shell{min-height:100svh;display:flex;flex-direction:column}header{align-self:stretch}main{flex:1}}
+
+.sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%}
+.site-sidebar .brand{min-width:0}.site-sidebar .brand img{flex:none}
+.sidebar-toggle{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:7px;color:var(--sub)}
+.sidebar-toggle:hover{background:var(--tone);color:var(--blue)}
+.sidebar-toggle[aria-expanded=false] svg{transform:scaleX(-1)}
+@media(min-width:791px){.shell[data-sidebar-collapsed]{grid-template-columns:44px minmax(0,1fr);column-gap:clamp(16px,2vw,32px)}.shell[data-sidebar-collapsed] .site-sidebar .brand{display:none}.shell[data-sidebar-collapsed] footer .login{position:static}}
+@media(max-width:790px){#site-sidebar-content{width:100%}.site-sidebar nav{flex-wrap:wrap}}
