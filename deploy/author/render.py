@@ -23,7 +23,7 @@ for folder in ['images','files']:
 out.write_text(json.dumps(info,ensure_ascii=False,default=str))
 # Keep the existing fingerprinted quiz app independent of the blog repository.
 home=(site/'index.html').read_text();page=quiz.read_text()
-pattern=r'<div class="?shell"?><header>.*?</header>'
+pattern=r'<div class="?shell"?><header\b[^>]*>.*?</header>'
 header=re.search(pattern,home,re.S)[0];header=re.sub(' aria-current="?page"?','',header)
 header=re.sub('<a href="?/quiz/"?>','<a href="/quiz/" aria-current="page">',header)
 assert 'aria-current="page"' in header
