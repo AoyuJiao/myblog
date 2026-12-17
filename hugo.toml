@@ -7,7 +7,7 @@ layoutDir = 'journal/layouts'
 publishDir = 'dist'
 enableRobotsTXT = true
 [params]
-icp = ''
+icp = '黑ICP备2026017057号-1'
 police = ''
 policeURL = ''
 policeIcon = ''
