@@ -10,7 +10,7 @@ enableRobotsTXT = true
 icp = '黑ICP备2026017057号-1'
 police = ''
 policeURL = ''
-policeIcon = ''
+policeIcon = '/police-registration.svg'
 loginURL = ''
 # After the quiz subdomain goes live, use https://quiz.learnfocus.cn/ instead.
 quizURL = '/quiz/'
