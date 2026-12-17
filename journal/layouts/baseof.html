@@ -20,12 +20,11 @@
   </div>
   <div id="site-sidebar-content">
   <div class="bio"><b>{{ (partial "profile.html" .).author }}</b><p>{{ (partial "profile.html" .).bio }}</p>
-  <div class="social"><a href="{{ (partial "profile.html" .).github }}">GitHub {{ partial "icon" "external" }}</a><a href="{{ (partial "profile.html" .).orcid }}">ORCID {{ partial "icon" "external" }}</a></div></div>
+  <div class="social"><a href="{{ (partial "profile.html" .).github }}">GitHub {{ partial "icon" "external" }}</a><a href="{{ (partial "profile.html" .).orcid }}">ORCID {{ partial "icon" "external" }}</a><a href="https://afdian.com/a/learnfocus">{{ partial "icon" "external" }}爱发电</a></div></div>
   <nav aria-label="主导航">
     <a href="/posts/" {{ if or .IsHome (eq .Section "posts") }}aria-current="page"{{ end }}>{{ partial "icon" "book" }}博客文章</a>
     <a href="/scripts/" {{ if $files }}aria-current="page"{{ end }}>{{ partial "icon" "folder" }}文件下载</a>
     <a href="{{ site.Params.quizURL | default "/quiz/" }}">{{ partial "icon" "quiz" }}客观题练习</a>
-    <a href="https://afdian.com/a/learnfocus">{{ partial "icon" "external" }}爱发电</a>
   </nav></div>
 </header>
 <main id="main">{{ block "main" . }}{{ end }}</main>
