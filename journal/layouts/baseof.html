@@ -30,7 +30,7 @@
 <main id="main">{{ block "main" . }}{{ end }}</main>
 <footer><span>© {{ now.Year }} <span data-author>{{ (partial "profile.html" .).author }}</span> · {{ site.Title }}</span>
 <a href="{{ site.Params.loginURL | default "/studio/" }}" class="login" {{ if $studio }}aria-current="page"{{ end }}>{{ partial "icon" "lock" }}登录</a>
-<a href="https://beian.miit.gov.cn/"><img src="/icp-registration.svg" width="16" height="16" alt="">{{ site.Params.icp | default "ICP备案号（待填）" }}</a>
+<a href="https://beian.miit.gov.cn/">{{ site.Params.icp | default "ICP备案号（待填）" }}</a>
 <a href="{{ site.Params.policeURL | default "https://beian.mps.gov.cn/" }}">{{ with site.Params.policeIcon }}<img src="{{ . }}" width="16" height="16" alt="">{{ end }}{{ site.Params.police | default "公安联网备案（待备案）" }}</a>
 <a href="/index.xml">{{ partial "icon" "rss" }} RSS</a></footer>
 </div></body></html>
