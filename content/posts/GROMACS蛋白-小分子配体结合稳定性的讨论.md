@@ -1,7 +1,7 @@
 +++
 date = '2026-05-17T08:48:22+08:00'
 draft = false
-topic = '分子动力学'
+topic = '分子模拟'
 title = 'GROMACS蛋白-小分子配体结合稳定性的讨论'
 +++
 

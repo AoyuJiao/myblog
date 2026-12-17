@@ -1,7 +1,7 @@
 +++
 date = '2025-08-02T00:07:58+08:00'
 draft = false
-topic = "分子模拟"
+topic = '分子模拟'
 title = "AutoDockTools 导入前处理：避免 PDB/SDF 小分子键合异常"
 +++
 
