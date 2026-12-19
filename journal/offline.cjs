@@ -8,7 +8,7 @@ const profile=JSON.parse(read(path.join(root,'data/profile.json')));
 for(const rel of fs.readdirSync(dist,{recursive:true})){
   const key='/'+rel.replaceAll('\\','/'),file=path.join(dist,rel);
   if(key.endsWith('/index.html')&&!key.includes('/page/')){
-    const html=read(file),body=html.match(/<body class="([^"]*)">([\s\S]*?)<\/body>/);
+    const html=read(file);if(!html.includes('<body class="'))continue;const body=html.match(/<body class="([^"]*)">([\s\S]*?)<\/body>/);
     pages[key.slice(0,-10)]={title:html.match(/<title>(.*?)<\/title>/)[1],cls:body[1],html:body[2].replaceAll('<img src=','<img data-src=')};
   }else if(key==='/sail.svg'||key==='/index.xml'||/^\/(files|images)\//.test(key)){
     if(!fs.statSync(file).isFile())continue;
@@ -22,7 +22,7 @@ for(const id of fs.readdirSync(path.join(root,'content/posts'))){
   const parts=raw.match(/^\+\+\+\n([\s\S]*?)\n\+\+\+\n([\s\S]*)$/);
   if(!parts||!/^draft\s*=\s*false\s*$/m.test(parts[1]))continue;
   const get=k=>parts[1].match(new RegExp('^'+k+`\\s*=\\s*['"](.+)['"]`,'m'))?.[1];
-  const title=get('title');if(!title||!Object.values(pages).some(p=>p.title===title+' · 学海云舟'))continue;
+  const title=get('title');if(!title||!Object.values(pages).some(p=>p.title===(get('searchtitle')||title)+' · 学海云舟'))continue;
   posts[id]={title,body:parts[2].trimStart(),topic:get('topic')||'未分类',date:get('date')};
 }
 for(const id of fs.readdirSync(path.join(root,'content/scripts'))){
@@ -31,7 +31,7 @@ for(const id of fs.readdirSync(path.join(root,'content/scripts'))){
   const parts=raw.match(/^(---|\+\+\+)\n([\s\S]*?)\n\1\n([\s\S]*)$/);
   if(!parts||/^draft\s*[:=]\s*true/m.test(parts[2]))continue;
   const get=k=>parts[2].match(new RegExp('^'+k+"\\s*[:=]\\s*['\"](.+)['\"]",'m'))?.[1]||'';
-  const title=get('title');if(!title||!Object.values(pages).some(p=>p.title===title+' · 学海云舟'))continue;
+  const title=get('title');if(!title||!Object.values(pages).some(p=>p.title===(get('searchtitle')||title)+' · 学海云舟'))continue;
   downloads[id]={title,body:parts[3].trimStart(),description:get('description'),download:get('download')};
 }
 const inline=JSON.stringify({pages,media,posts,downloads,profile}).replaceAll('<','\\u003c');

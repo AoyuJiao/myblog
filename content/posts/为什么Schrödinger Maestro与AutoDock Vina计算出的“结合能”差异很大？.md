@@ -3,6 +3,11 @@ date = '2025-07-12T00:14:52+08:00'
 draft = false
 topic = '分子模拟'
 title = '为什么Schrödinger Maestro与AutoDock Vina计算出的“结合能”差异很大?'
+searchtitle = "Schrödinger Maestro 与 AutoDock Vina 的结合能为什么差异很大？"
+relatedgroup = "docking"
+description = "比较两款软件的评分结果，讨论分子对接中不同评分值能否直接比较。"
+slug = "schrödinger-maestro-与-autodock-vina-的结合能为什么差异很大"
+aliases = ["/posts/为什么schrödinger-maestro与autodock-vina计算出的结合能差异很大/"]
 +++
 
 目前用于受体-配体结合模式预测的主流软件有两个：其一为商业软件Schrödinger Maestro，它工作流清晰、GUI完善；其二为开源软件AutoDock Vina，它专为“懒人”设计，无需考虑细枝末节即可快速完成预测。

@@ -1,12 +1,14 @@
 ---
 title: "orca_hf.inp"
-description: "适用于ORCA 6.0.1的小分子几何优化和频率分析的输入文件模板"
 download: "/files/orca_hf.inp"
+searchtitle: "ORCA 6.0.1 几何优化与频率分析输入文件模板"
+relatedgroup: "charge"
+description: "ORCA HF 输入文件模板下载，附适用版本及使用说明。"
 ---
 
 本输入文件选用HF/6-31G*理论级别，与目前主流的AMBER等原子力场在开发时使用的级别保持一致。由此得到的`.hess`文件可结合Sobtop计算键参数，`.gbw`文件可结合Multiwfn计算RESP电荷。
 
-# 使用方法
+## 使用方法
 
 首先，调整`.inp`文件中此行的`16`至实际并行核心数：
 
@@ -46,6 +48,6 @@ orca orca_hf.inp > orca_hf.out
 
 日志文件将以文本文件的形式保存至`orca_hf.out`
 
-# 下载
+## 下载
 
 [HF/6-31G*级别的ORCA输入模板](/files/orca_hf.inp)    [.xyz文件示例](/files/example.xyz)

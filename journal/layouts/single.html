@@ -3,5 +3,9 @@
 <div class="meta">{{ if .Params.download }}<a class="btn" download href="{{ .Params.download }}">{{ partial "icon" "download" }} 下载 {{ path.Base .Params.download }}</a>{{ else }}<span data-author>{{ (partial "profile.html" .).author }}</span>　 /　{{ .Date.Format "2006.01.02" }}　 /　{{ .Params.topic | default "未分类" }}{{ end }}</div>
 {{ if in .TableOfContents "<li>" }}<details><summary>文章目录</summary>{{ .TableOfContents }}</details>{{ end }}
 <div class="prose">{{ .Content }}</div>
+{{ $others := where site.RegularPages "RelPermalink" "ne" .RelPermalink }}
+{{ $related := where $others "Params.relatedgroup" .Params.relatedgroup }}
+{{ if not .Params.relatedgroup }}{{ $related = where $others "Params.topic" (default "__none__" .Params.topic) }}{{ end }}
+{{ with first 3 $related }}<aside class="prose" aria-label="相关阅读"><h2>相关阅读</h2><ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></aside>{{ end }}
 <nav class="adjacent" aria-label="相邻文章">{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</nav>
 <a class="back" href="/{{ .Section }}/">← 返回列表</a></article>{{ end }}

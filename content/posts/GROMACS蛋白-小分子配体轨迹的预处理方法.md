@@ -3,6 +3,11 @@ date = '2026-05-17T07:50:22+08:00'
 draft = false
 topic = '分子模拟'
 title = 'GROMACS蛋白-小分子配体轨迹的预处理方法'
+searchtitle = "GROMACS 蛋白质与小分子配体轨迹预处理方法"
+relatedgroup = "trajectory"
+description = "讨论 GROMACS 轨迹预处理中的周期性边界问题与复合物轨迹显示。"
+slug = "gromacs-蛋白质与小分子配体轨迹预处理方法"
+aliases = ["/posts/gromacs蛋白-小分子配体轨迹的预处理方法/"]
 +++
 
 GROMACS是一款以普适及高性能著称的分子动力学模拟程序，广泛用于各类分子动力学模拟任务。本文针对蛋白-小分子配体的模拟结果提出一种通用化的轨迹预处理方法，可以用于各类非膜蛋白体系以及包括`none`，`linear`，`angular`等在内的各类平转动消除方法。

@@ -3,6 +3,11 @@ date = 2026-12-17T13:43:05.024Z
 draft = false
 title = "打假不能变成打击真正做科研的人"
 topic = "饶议科学"
+searchtitle = "AI 科研打假与学术诚信：如何避免误伤科研人员？"
+relatedgroup = "integrity"
+description = "围绕 AI 科研打假，讨论学术不端的成因与对科研人员的影响。"
+slug = "ai-科研打假与学术诚信-如何避免误伤科研人员"
+aliases = ["/posts/draft-6b2e7a98-bc15-4316-bd0f-a13bd33ee15d/"]
 +++
 
 我感觉，这次耿同学利用AI打假，从短期效果看，似乎是正向的；但从长期来看，如果导致科研造假的根本原因不消除，结果可能会更糟糕。

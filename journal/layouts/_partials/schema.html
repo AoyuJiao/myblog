@@ -1,0 +1,7 @@
+{{ $p := .page }}
+{{ $profile := partial "profile.html" $p }}
+{{ $person := dict "@type" "Person" "name" $profile.author "sameAs" (slice $profile.github $profile.orcid) }}
+{{ $kind := cond $p.IsHome "WebSite" (cond (eq $p.Section "scripts") "SoftwareSourceCode" "BlogPosting") }}
+{{ $data := dict "@context" "https://schema.org" "@type" $kind "url" $p.Permalink "name" (cond $p.IsHome site.Title $p.Title) "author" $person "description" .description "inLanguage" "zh-CN" }}
+{{ if eq $kind "BlogPosting" }}{{ $data = merge $data (dict "headline" $p.Title "datePublished" ($p.Date.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
+<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>

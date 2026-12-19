@@ -2,8 +2,11 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }}{{ if .IsHome }} | 分子模拟与 Linux{{ end }}</title>
-<meta name="description" content="{{ or .Description (.Summary | plainify | truncate 108) (partial "profile.html" .).bio }}">
+<title>{{ if not .IsHome }}{{ .Params.searchtitle | default .Title }} · {{ end }}{{ site.Title }}{{ if .IsHome }} | 分子模拟与 Linux{{ end }}</title>
+{{ $description := or .Description (.Summary | plainify | truncate 108) (partial "profile.html" .).bio }}
+{{ if .IsHome }}{{ $description = "学海云舟是 AoyuJiao 的个人科研与技术博客，分享分子模拟、计算化学、Linux 使用经验、科研笔记及实用脚本。" }}{{ end }}
+{{ if or .IsHome $paper }}{{ partial "schema.html" (dict "page" . "description" $description) }}{{ end }}
+<meta name="description" content="{{ $description }}">
 {{ if $studio }}<meta name="robots" content="noindex,nofollow">{{ end }}
 <link rel="canonical" href="{{ .Permalink }}"><link rel="icon" href="/sail.svg">
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/index.xml">

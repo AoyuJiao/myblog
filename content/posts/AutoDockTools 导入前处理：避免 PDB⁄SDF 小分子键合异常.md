@@ -3,15 +3,20 @@ date = '2025-08-02T00:07:58+08:00'
 draft = false
 topic = '分子模拟'
 title = "AutoDockTools 导入前处理：避免 PDB/SDF 小分子键合异常"
+searchtitle = "AutoDockTools 导入 PDB 和 SDF 文件时的键合异常与前处理"
+relatedgroup = "structure"
+description = "对比小分子结构在不同软件中的显示差异，讨论 AutoDockTools 导入文件时的键合异常。"
+slug = "autodocktools-导入-pdb-和-sdf-文件时的键合异常与前处理"
+aliases = ["/posts/autodocktools-导入前处理避免-pdbsdf-小分子键合异常/"]
 +++
 
-分子对接中常用的小分子三维结构通常来源于PubChem数据库。然而，对于一些特殊分子，PubChem可能缺乏其现成的三维结构数据。这时，研究者往往需要从ChemBL等平台获取其二维结构，并通过OpenBabel将其转换为PDB或SDF格式文件，以便导入AutoDockTools(ADT)进行后续的分子对接准备工作。
+分子对接中常用的小分子三维结构通常来源于PubChem数据库。然而，对于一些特殊分子，PubChem可能缺乏其现成的三维结构数据。这时，研究者往往需要从ChEMBL等平台获取其二维结构，并通过OpenBabel将其转换为PDB或SDF格式文件，以便导入AutoDockTools(ADT)进行后续的分子对接准备工作。
 
 但在导入这些经过转换的小分子文件后，一个常见的问题随之而来：小分子的化学键合状态会出现明显异常，例如键级错误、键长或键角失真等。这种结构混乱问题不仅影响可视化效果，更会严重干扰后续分子对接的准确性，是实际操作中一个令人困扰的障碍。
 
-![小分子在Pymol中显示为成键正确的二维结构](/images/小分子在Pymol中显示为成键正确的二维结构.webp)
+![小分子在PyMOL中显示为成键正确的二维结构](/images/小分子在Pymol中显示为成键正确的二维结构.webp)
 
-图 小分子在Pymol中显示为成键正确的二维结构
+图 小分子在PyMOL中显示为成键正确的二维结构
 
 ![小分子在ADT中显示为成键错误的二维结构](/images/小分子在ADT中显示为成键错误的二维结构.webp)
 
