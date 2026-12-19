@@ -1,0 +1,7 @@
+async function searchSettings(){
+ const d=document.createElement('dialog');d.innerHTML=`<form style="display:grid;gap:12px;max-width:380px"><strong>AI 搜索标题</strong><small>确认发布时将原题和正文前 2500 字符发送到指定服务。仅修改搜索标题和文章网址，保留旧链接。保存设置时需重新输入 Key。</small><label>BaseURL <input name="base" type="url" required placeholder="https://api.openai.com/v1"></label><label>模型 <input name="model" required placeholder="模型 ID"></label><label>API Key <input name="key" type="password" required autocomplete="off"></label><small role="status"></small><button>保存并启用</button><button type="button" data-clear>清除并停用</button><button type="button" data-close>取消</button></form>`;
+ document.body.append(d);const form=d.querySelector('form'),status=d.querySelector('small[role]');d.onclose=()=>{form.reset();d.remove()};d.querySelector('[data-close]').onclick=()=>d.close();d.showModal();
+ async function save(data){try{await jo('search-settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});d.close();Zt(data.clear?'已停用 AI 标题':'已保存 AI 标题设置')}catch{status.textContent='保存失败，请核对 HTTPS 地址、模型、Key 和登录状态'}}
+ form.onsubmit=ev=>{ev.preventDefault();save(Object.fromEntries(new FormData(form)))};d.querySelector('[data-clear]').onclick=()=>{if(confirm('清除服务器上的 AI 配置？'))save({clear:true})};
+ try{const c=await jo('search-settings');form.elements.base.value=c.base;form.elements.model.value=c.model;status.textContent=c.enabled?'已启用 · Key 已保存，不回显':'未启用 · 兼容 OpenAI Chat Completions'}catch{status.textContent='配置读取失败，请重新登录'}
+}
