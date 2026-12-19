@@ -1,0 +1,13 @@
+[Unit]
+Description=Notify search engines of published LearnFocus changes
+After=network-online.target
+[Service]
+Type=oneshot
+User=www-data
+StateDirectory=lf-indexpush
+StateDirectoryMode=0700
+ExecStart=/usr/bin/python3 -I -B /usr/local/lib/lf-indexpush/push.py
+ProtectSystem=strict
+ProtectHome=true
+NoNewPrivileges=true
+PrivateTmp=true
